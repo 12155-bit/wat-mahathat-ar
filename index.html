@@ -1,78 +1,73 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="utf-8">
-  <title>Wat Mahathat Mascot</title>
+<meta charset="utf-8">
+<title>Three.js Test</title>
 
-  <script type="module">
-    import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
-    import { OrbitControls } from 'https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js';
-    import { GLTFLoader } from 'https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+}
+</style>
 
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf5e6d3);
-
-    const camera = new THREE.PerspectiveCamera(
-      45,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      1000
-    );
-
-    camera.position.set(0, 2, 10);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-
-    document.body.appendChild(renderer.domElement);
-
-    const light1 = new THREE.HemisphereLight(0xffffff, 0x444444, 2);
-    scene.add(light1);
-
-    const light2 = new THREE.DirectionalLight(0xffffff, 2);
-    light2.position.set(5, 5, 5);
-    scene.add(light2);
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-
-    const loader = new GLTFLoader();
-
-    loader.load(
-      'wat-mahathat-mascot.glb',
-      (gltf) => {
-        const model = gltf.scene;
-
-        model.scale.set(0.01,0.01,0.01);
-        scene.add(model);
-
-        animate();
-
-        function animate() {
-          requestAnimationFrame(animate);
-
-          model.rotation.y += 0.01;
-
-          renderer.render(scene, camera);
-        }
-      }
-    );
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-  </script>
-
-  <style>
-    body{
-      margin:0;
-      overflow:hidden;
-    }
-  </style>
 </head>
-
 <body>
+
+<script type="module">
+
+import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+  75,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  1000
+);
+
+camera.position.z = 3;
+
+const renderer = new THREE.WebGLRenderer();
+
+renderer.setSize(
+  window.innerWidth,
+  window.innerHeight
+);
+
+document.body.appendChild(
+  renderer.domElement
+);
+
+const geometry = new THREE.BoxGeometry();
+
+const material = new THREE.MeshNormalMaterial();
+
+const cube = new THREE.Mesh(
+  geometry,
+  material
+);
+
+scene.add(cube);
+
+function animate(){
+
+  requestAnimationFrame(animate);
+
+  cube.rotation.x += 0.01;
+  cube.rotation.y += 0.01;
+
+  renderer.render(
+    scene,
+    camera
+  );
+
+}
+
+animate();
+
+</script>
+
 </body>
 </html>
